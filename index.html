@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goldgesund – Was brauchst du gerade?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAFAF7;
+    --cream-deep: #F1ECE0;
+    --gold: #C8963E;
+    --gold-soft: #F0E4D0;
+    --green: #1D9E75;
+    --green-soft: #E3F2ED;
+    --ink: #2C2C2A;
+    --ink-60: rgba(44,44,42,0.6);
+    --ink-35: rgba(44,44,42,0.35);
+    --line: rgba(44,44,42,0.12);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Karla', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+
+  .stage {
+    width: 100%;
+    max-width: 560px;
+    position: relative;
+  }
+
+  /* Petal progress — echoes the Goldgesund feelings wheel */
+  .petals {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .petal {
+    width: 26px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line);
+    transition: all 0.5s cubic-bezier(.4,0,.2,1);
+  }
+  .petal.done { background: var(--green); width: 26px; }
+  .petal.active { background: var(--gold); width: 40px; }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 44px 36px;
+    box-shadow: 0 1px 2px rgba(44,44,42,0.03), 0 12px 32px rgba(44,44,42,0.05);
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .eyebrow {
+    font-size: 12.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 29px;
+    line-height: 1.35;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .sub {
+    color: var(--ink-60);
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 0 0 28px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .opt {
+    text-align: left;
+    border: 1.5px solid var(--line);
+    background: var(--cream);
+    border-radius: 13px;
+    padding: 15px 18px;
+    font-family: 'Karla', sans-serif;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .opt:hover { border-color: var(--gold); background: var(--gold-soft); }
+  .opt.selected { border-color: var(--green); background: var(--green-soft); }
+  .opt .mark {
+    width: 18px; height: 18px; border-radius: 5px;
+    border: 1.5px solid var(--ink-35);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: #fff;
+  }
+  .opt.selected .mark { background: var(--green); border-color: var(--green); }
+  .opt.single .mark { border-radius: 50%; }
+
+  .scale-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .scale-btn {
+    flex: 1;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--cream);
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .scale-btn:hover { border-color: var(--gold); }
+  .scale-btn.selected { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--ink-60);
+    margin-top: 8px;
+  }
+
+  input[type="text"], input[type="email"] {
+    width: 100%;
+    border: 1.5px solid var(--line);
+    background: var(--cream);
+    border-radius: 13px;
+    padding: 15px 18px;
+    font-family: 'Karla', sans-serif;
+    font-size: 15.5px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  input[type="text"]:focus, input[type="email"]:focus { border-color: var(--gold); }
+
+  .footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 28px;
+    gap: 12px;
+  }
+
+  .btn {
+    font-family: 'Karla', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 999px;
+    padding: 13px 26px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s ease;
+  }
+  .btn-primary { background: var(--ink); color: var(--cream); }
+  .btn-primary:hover { background: #454541; }
+  .btn-primary:disabled { background: var(--line); color: var(--ink-35); cursor: not-allowed; }
+  .btn-ghost { background: transparent; color: var(--ink-60); }
+  .btn-ghost:hover { color: var(--ink); }
+  .btn-skip { background: transparent; color: var(--ink-35); font-weight: 500; text-decoration: underline; }
+
+  .welcome-mark {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--green));
+    margin-bottom: 22px;
+  }
+
+  .center { text-align: center; align-items: center; }
+
+  .thanks-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--green-soft); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin: 0 auto 22px;
+  }
+
+  .admin-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 12.5px;
+    color: var(--ink-35);
+  }
+  .admin-link a { color: var(--ink-35); cursor: pointer; }
+
+  .admin-panel {
+    margin-top: 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    font-size: 13.5px;
+    max-height: 340px;
+    overflow-y: auto;
+  }
+  .admin-row { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .admin-row:last-child { border-bottom: none; }
+  .admin-label { color: var(--ink-60); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+
+  @media (max-width: 480px) {
+    .card { padding: 32px 22px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="petals" id="petals"></div>
+  <div class="card" id="card"></div>
+</div>
+
+<script>
+const questions = [
+  {
+    type: "welcome",
+    eyebrow: "Goldgesund",
+    title: "Was brauchst du gerade wirklich?",
+    sub: "Ein paar kurze Fragen — 2 Minuten. Deine Antworten helfen mir, Angebote zu entwickeln, die wirklich zu dir passen. Es gibt keine falschen Antworten."
+  },
+  {
+    key: "topic",
+    type: "single",
+    eyebrow: "Frage 1 von 6",
+    title: "Was beschäftigt dich aktuell am meisten?",
+    sub: "Wähl das, was gerade am meisten Raum einnimmt.",
+    options: [
+      "Verspannungen & Schmerzen (Nacken, Schulter, Rücken)",
+      "Stress & Erschöpfung",
+      "Zyklus & Hormone (z. B. Perimenopause)",
+      "Schlafprobleme",
+      "Etwas anderes"
+    ]
+  },
+  {
+    key: "intensity",
+    type: "scale",
+    eyebrow: "Frage 2 von 6",
+    title: "Wie sehr schränkt dich das gerade im Alltag ein?",
+    scaleLow: "kaum",
+    scaleHigh: "sehr stark"
+  },
+  {
+    key: "tried",
+    type: "multi",
+    eyebrow: "Frage 3 von 6",
+    title: "Was hast du bisher schon ausprobiert?",
+    sub: "Mehrfachauswahl möglich.",
+    options: [
+      "Sport & Bewegung",
+      "Entspannungstechniken (Atmung, Meditation, o. Ä.)",
+      "Ärztliche Behandlung",
+      "Coaching oder Therapie",
+      "Noch nichts wirklich",
+      "Etwas anderes"
+    ]
+  },
+  {
+    key: "format",
+    type: "single",
+    eyebrow: "Frage 4 von 6",
+    title: "Welches Format würde am besten in dein Leben passen?",
+    options: [
+      "Kurze Videos/Audios, im eigenen Tempo",
+      "Live-Gruppe mit anderen Frauen",
+      "1:1 Begleitung",
+      "Austausch & Community mit anderen",
+      "Weiß ich noch nicht"
+    ]
+  },
+  {
+    key: "blocker",
+    type: "single",
+    eyebrow: "Frage 5 von 6",
+    title: "Was hält dich meistens davon ab, dich um dich selbst zu kümmern?",
+    options: [
+      "Zeit",
+      "Geld",
+      "Ich weiß nicht, wo ich anfangen soll",
+      "Ich schiebe es einfach vor mir her",
+      "Etwas anderes"
+    ]
+  },
+  {
+    key: "budget",
+    type: "single",
+    eyebrow: "Frage 6 von 6 · optional",
+    title: "Was wäre dir ein Programm wert, das dir wirklich hilft?",
+    sub: "Ganz ehrlich — es gibt keine richtige Antwort.",
+    options: [
+      "unter 20 €",
+      "20–50 €",
+      "50–100 €",
+      "über 100 €",
+      "Möchte ich nicht sagen"
+    ]
+  },
+  {
+    key: "email",
+    type: "email",
+    eyebrow: "Fast fertig",
+    title: "Möchtest du informiert werden, wenn es losgeht?",
+    sub: "Optional — nur wenn du magst."
+  },
+  {
+    type: "thanks",
+    title: "Danke dir!",
+    sub: "Deine Antworten helfen mir wirklich weiter, dir Angebote zu machen, die zu deinem Leben passen. Ich melde mich, sobald es losgeht."
+  }
+];
+
+let step = 0;
+const answers = {};
+let tempSelection = null;
+let tempMulti = new Set();
+
+function renderPetals() {
+  const total = questions.length - 2; // exclude welcome + thanks
+  const el = document.getElementById('petals');
+  if (step === 0 || step === questions.length - 1) { el.innerHTML = ''; return; }
+  let html = '';
+  for (let i = 1; i <= total; i++) {
+    const cls = i < step ? 'done' : (i === step ? 'active' : '');
+    html += `<div class="petal ${cls}"></div>`;
+  }
+  el.innerHTML = html;
+}
+
+function render() {
+  renderPetals();
+  const q = questions[step];
+  const card = document.getElementById('card');
+  tempSelection = q.key ? answers[q.key] : null;
+  if (q.type === 'multi') tempMulti = new Set(answers[q.key] || []);
+
+  let inner = '';
+
+  if (q.type === 'welcome') {
+    inner = `
+      <div class="center" style="margin:auto 0;">
+        <div class="welcome-mark" style="margin-left:auto;margin-right:auto;"></div>
+        <h1>${q.title}</h1>
+        <p class="sub">${q.sub}</p>
+        <button class="btn btn-primary" onclick="next()">Los geht's</button>
+      </div>`;
+    card.innerHTML = inner;
+    return;
+  }
+
+  if (q.type === 'thanks') {
+    inner = `
+      <div class="center" style="margin:auto 0;">
+        <div class="thanks-icon">✓</div>
+        <h1>${q.title}</h1>
+        <p class="sub">${q.sub}</p>
+      </div>`;
+    card.innerHTML = inner;
+    return;
+  }
+
+  inner += `<div class="eyebrow">${q.eyebrow}</div><h1>${q.title}</h1>`;
+  if (q.sub) inner += `<p class="sub">${q.sub}</p>`;
+
+  if (q.type === 'single') {
+    inner += `<div class="options">`;
+    q.options.forEach(opt => {
+      const sel = tempSelection === opt ? 'selected' : '';
+      inner += `<button class="opt single ${sel}" onclick="selectSingle('${escapeAttr(opt)}')">
+        <span>${opt}</span><span class="mark">${sel ? '✓' : ''}</span>
+      </button>`;
+    });
+    inner += `</div>`;
+  }
+
+  if (q.type === 'multi') {
+    inner += `<div class="options">`;
+    q.options.forEach(opt => {
+      const sel = tempMulti.has(opt) ? 'selected' : '';
+      inner += `<button class="opt ${sel}" onclick="toggleMulti('${escapeAttr(opt)}')">
+        <span>${opt}</span><span class="mark">${sel ? '✓' : ''}</span>
+      </button>`;
+    });
+    inner += `</div>`;
+  }
+
+  if (q.type === 'scale') {
+    inner += `<div class="scale-row">`;
+    for (let i = 1; i <= 5; i++) {
+      const sel = tempSelection === i ? 'selected' : '';
+      inner += `<button class="scale-btn ${sel}" onclick="selectSingle(${i})">${i}</button>`;
+    }
+    inner += `</div><div class="scale-labels"><span>${q.scaleLow}</span><span>${q.scaleHigh}</span></div>`;
+  }
+
+  if (q.type === 'email') {
+    inner += `<input type="email" id="emailInput" placeholder="deine@email.de" value="${answers[q.key] || ''}" oninput="tempSelection=this.value">`;
+  }
+
+  const isOptional = q.eyebrow && q.eyebrow.includes('optional') || q.type === 'email';
+  const canProceed = q.type === 'email' ? true : (tempSelection !== null && tempSelection !== undefined) || (q.type === 'multi' && tempMulti.size > 0);
+
+  inner += `<div class="footer-row">
+      <button class="btn btn-ghost" onclick="prev()" style="${step <= 1 ? 'visibility:hidden' : ''}">Zurück</button>
+      <div style="display:flex;gap:14px;align-items:center;">
+        ${isOptional ? `<span class="btn-skip" onclick="skip()">Überspringen</span>` : ''}
+        <button class="btn btn-primary" id="nextBtn" onclick="confirmAndNext()" ${!isOptional && !canProceed ? 'disabled' : ''}>Weiter</button>
+      </div>
+    </div>`;
+
+  card.innerHTML = inner;
+}
+
+function escapeAttr(s) { return s.replace(/'/g, "\\'"); }
+
+function selectSingle(val) {
+  tempSelection = val;
+  render_keepstate();
+}
+function toggleMulti(val) {
+  if (tempMulti.has(val)) tempMulti.delete(val); else tempMulti.add(val);
+  render_keepstate();
+}
+function render_keepstate() {
+  const q = questions[step];
+  if (q.key) {
+    if (q.type === 'multi') answers[q.key] = Array.from(tempMulti);
+    else answers[q.key] = tempSelection;
+  }
+  render();
+}
+
+function confirmAndNext() {
+  const q = questions[step];
+  if (q.type === 'email') {
+    const val = document.getElementById('emailInput') ? document.getElementById('emailInput').value : '';
+    answers[q.key] = val;
+  } else if (q.key) {
+    answers[q.key] = q.type === 'multi' ? Array.from(tempMulti) : tempSelection;
+  }
+  next();
+}
+
+function skip() {
+  next();
+}
+
+async function next() {
+  step++;
+  if (step === questions.length - 1) {
+    await saveResponse();
+  }
+  render();
+}
+
+function prev() {
+  step--;
+  render();
+}
+
+async function saveResponse() {
+  try {
+    await fetch('/.netlify/functions/submit-survey', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...answers, submitted_at: new Date().toISOString() })
+    });
+  } catch (e) {
+    console.error('Konnte Antwort nicht senden:', e);
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
